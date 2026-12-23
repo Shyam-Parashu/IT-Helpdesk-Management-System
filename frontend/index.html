@@ -1,1 +1,55 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Helpdesk Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>IT Helpdesk</h1>
+        <p>Support Management Portal</p>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <h2>Welcome to IT Support</h2>
+            <p>How can we help you today?</p>
+            <button id="createTicketBtn">Create New Ticket</button>
+        </section>
+
+        <section class="tickets">
+            <h2>My Support Tickets</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Subject</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="ticketList">
+                    <tr>
+                        <td>INC001</td>
+                        <td>Email not working</td>
+                        <td>In Progress</td>
+                    </tr>
+                    <tr>
+                        <td>INC002</td>
+                        <td>VPN access issue</td>
+                        <td>Open</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
