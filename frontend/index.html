@@ -1,54 +1,146 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IT Helpdesk Management System</title>
+    <title>IT Helpdesk Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>IT Helpdesk</h1>
-        <p>Support Management Portal</p>
-    </header>
+<div class="app-container">
 
-    <main>
-        <section class="welcome">
-            <h2>Welcome to IT Support</h2>
-            <p>How can we help you today?</p>
-            <button id="createTicketBtn">Create New Ticket</button>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>IT Helpdesk</h2>
+
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#tickets">My Tickets</a>
+            <a href="#tickets">All Requests</a>
+            <a href="#tickets">Knowledge Base</a>
+            <a href="#tickets">Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Support Portal v1.0
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your support overview.</p>
+            </div>
+
+            <div class="user-profile">
+                <span>PR</span>
+                <strong>Parashuram</strong>
+            </div>
+        </header>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Tickets</p>
+                <h2 id="totalTickets">4</h2>
+                <span>All requests</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Open Tickets</p>
+                <h2 id="openTickets">2</h2>
+                <span>Awaiting action</span>
+            </div>
+
+            <div class="stat-card">
+                <p>In Progress</p>
+                <h2 id="progressTickets">1</h2>
+                <span>Being worked on</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Resolved</p>
+                <h2 id="resolvedTickets">1</h2>
+                <span>Completed requests</span>
+            </div>
+
         </section>
 
-        <section class="tickets">
-            <h2>My Support Tickets</h2>
+        <!-- Ticket Section -->
+        <section class="ticket-section" id="tickets">
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Ticket ID</th>
-                        <th>Subject</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
+            <div class="section-header">
+                <div>
+                    <h2>Support Tickets</h2>
+                    <p>Manage and track your support requests.</p>
+                </div>
 
-                <tbody id="ticketList">
-                    <tr>
-                        <td>INC001</td>
-                        <td>Email not working</td>
-                        <td>In Progress</td>
-                    </tr>
-                    <tr>
-                        <td>INC002</td>
-                        <td>VPN access issue</td>
-                        <td>Open</td>
-                    </tr>
-                </tbody>
-            </table>
+                <button id="createTicketBtn">+ Create Ticket</button>
+            </div>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search tickets..."
+            >
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Subject</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ticketList">
+
+                        <tr>
+                            <td>INC001</td>
+                            <td>Email not working</td>
+                            <td><span class="priority high">High</span></td>
+                            <td><span class="status progress">In Progress</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>INC002</td>
+                            <td>VPN access issue</td>
+                            <td><span class="priority medium">Medium</span></td>
+                            <td><span class="status open">Open</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>INC003</td>
+                            <td>Password reset</td>
+                            <td><span class="priority low">Low</span></td>
+                            <td><span class="status resolved">Resolved</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>INC004</td>
+                            <td>Laptop performance issue</td>
+                            <td><span class="priority high">High</span></td>
+                            <td><span class="status open">Open</span></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
         </section>
+
     </main>
 
-    <script src="script.js"></script>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
-
